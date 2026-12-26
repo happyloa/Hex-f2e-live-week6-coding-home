@@ -1,0 +1,16 @@
+---
+import type { Article } from "../data/articles";
+import ArticleCard from "./ArticleCard.astro";
+
+interface Props {
+  articles: Article[];
+}
+---
+
+<ul class="grid gap-6 md:grid-cols-3">
+  {Astro.props.articles.map((article, index) => (
+    <li data-reveal style={`--order: ${index}`}>
+      <ArticleCard {article} />
+    </li>
+  ))}
+</ul>

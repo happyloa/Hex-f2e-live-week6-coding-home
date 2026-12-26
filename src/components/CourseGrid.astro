@@ -1,0 +1,16 @@
+---
+import type { Course } from "../data/courses";
+import CourseCard from "./CourseCard.astro";
+
+interface Props {
+  courses: Course[];
+}
+---
+
+<ul class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+  {Astro.props.courses.map((course, index) => (
+    <li data-reveal style={`--order: ${index}`}>
+      <CourseCard {course} />
+    </li>
+  ))}
+</ul>

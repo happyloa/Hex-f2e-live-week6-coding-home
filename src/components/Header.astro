@@ -1,0 +1,99 @@
+---
+import Logo from "../assets/logo.svg";
+import Icon from "./Icon.astro";
+
+const { pathname } = Astro.url;
+const links = [
+  { href: "/", label: "首頁", current: pathname === "/" },
+  {
+    href: "/courses/",
+    label: "課程介紹",
+    current: pathname.startsWith("/courses/"),
+  },
+];
+---
+
+<header class="sticky top-0 z-30 bg-panel">
+  <div class="shell flex h-17.5 items-center justify-between md:h-22.5">
+    <a class="flex items-end gap-[16px]" href="/" aria-label="Coding Home 首頁">
+      <Logo class="h-6 w-auto md:h-[41.7px]" />
+      <span
+        class="mb-[0.7px] flex items-center font-mono leading-[19px] text-soft max-md:hidden"
+        aria-hidden="true"
+      >
+        <span class="typing max-w-[115px] overflow-hidden whitespace-nowrap">
+          Coding Home
+        </span>
+        <span class="caret ml-[2.5px] h-[17px] w-px bg-soft"></span>
+      </span>
+    </a>
+
+    <button
+      class="-m-2 p-2 text-brand md:hidden"
+      type="button"
+      aria-label="開啟選單"
+      aria-expanded="false"
+      aria-controls="site-menu"
+    >
+      <Icon name="menu" />
+    </button>
+
+    <nav id="site-menu" class="site-menu" aria-label="主選單">
+      <ul class="flex flex-col items-center gap-6 text-lead max-md:py-6 md:flex-row md:gap-12 md:pb-0.5">
+        {links.map(({ href, label, current }) => (
+          <li>
+            <a
+              class="nav-link"
+              {href}
+              aria-current={current ? "page" : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <button
+            class="nav-link flex items-center gap-1"
+            type="button"
+            data-login
+          >
+            <Icon name="account" />
+            登入
+          </button>
+          <a
+            class="nav-link flex items-center gap-1"
+            href="/account/"
+            data-account
+            hidden
+          >
+            <Icon name="account" />
+            我的課程
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="h-0.5 bg-linear-to-r from-brand from-50% to-sky to-50%"></div>
+</header>
+
+<style>
+  @reference "../styles/global.css";
+
+  .site-menu {
+    @variant max-md {
+      @apply invisible absolute inset-x-0 top-full -translate-y-3 bg-panel opacity-0 shadow-card transition-all;
+      &[data-open] {
+        @apply visible translate-y-0 opacity-100;
+      }
+    }
+  }
+  .nav-link {
+    @apply transition-colors hover:text-brand;
+    &[aria-current] {
+      @apply underline decoration-brand decoration-2 underline-offset-8;
+    }
+    &[hidden] {
+      display: none;
+    }
+  }
+</style>

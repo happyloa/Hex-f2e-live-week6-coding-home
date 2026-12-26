@@ -1,0 +1,164 @@
+---
+import { Image } from "astro:assets";
+import { categories, categoryName, courses, price } from "../../data/courses";
+import { teacherImages } from "../../data/images";
+import Site from "../../layouts/Site.astro";
+---
+
+<Site
+  title="課程介紹"
+  description="瀏覽 Coding Home 的程式課程，依前端、後端、行動應用、資料庫與作業系統篩選。"
+>
+  <div class="flex-1 bg-ink py-10 md:pb-20">
+    <h1 class="sr-only">課程介紹</h1>
+    <div
+      class="scrollbar-none mx-auto flex gap-4 overflow-x-auto max-md:px-3 md:w-[min(100%-3rem,67.25rem)]"
+      role="group"
+      aria-label="課程分類"
+      data-filters
+    >
+      <button class="chip" type="button" aria-pressed="true" data-category="">
+        所有課程
+      </button>
+      {categories.map(({ id, name }) => (
+        <button
+          class="chip"
+          type="button"
+          aria-pressed="false"
+          data-category={id}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+    <p class="sr-only" role="status" data-count></p>
+
+    <ul class="mx-auto mt-6 grid w-[min(100%-1.5rem,67.25rem)] gap-6 md:mt-12 md:w-[min(100%-3rem,67.25rem)] md:gap-8">
+      {courses.map((course) => (
+        <li class="course-row" data-course={course.category} data-reveal>
+          <div class="text-center">
+            <Image
+              class="mx-auto size-25 rounded-full object-cover"
+              src={teacherImages[course.teacher.id]}
+              alt=""
+              width={200}
+              height={200}
+            />
+            <p class="mt-2" lang="en">
+              {course.teacher.name}
+            </p>
+          </div>
+          <div class="mt-6 md:mt-1.5 xl:pr-10">
+            <h2 class="text-title font-bold md:text-heading">{course.title}</h2>
+            <p class="mt-1 text-brand">{categoryName(course.category)}</p>
+            <p class="mt-2 max-md:min-h-30">{course.summary}</p>
+          </div>
+          <div class="mt-6 text-center md:mt-0">
+            <p class="flex items-baseline justify-center gap-4 md:block">
+              <span class="max-md:translate-y-0.5 md:block">50分鐘</span>
+              <span class="font-mono text-price md:mt-1 md:block">
+                {price(course.plans[0]!.price)}
+              </span>
+            </p>
+            <div class="mt-4 grid grid-cols-2 gap-2 md:grid-cols-1">
+              <a
+                class="btn px-2"
+                href={`/courses/${course.slug}/`}
+                aria-label={`課程介紹：${course.title}`}
+              >
+                課程介紹
+              </a>
+              <a
+                class="btn btn-primary px-2"
+                href={`/courses/${course.slug}/checkout/`}
+                aria-label={`立即預約：${course.title}`}
+              >
+                立即預約
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Site>
+
+<style>
+  @reference "../../styles/global.css";
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .course-row {
+    @apply rounded-3xl bg-panel px-6 py-8 shadow-card md:grid md:min-h-67.25 md:grid-cols-[6.25rem_1fr_10.5rem] md:gap-x-8 md:p-12 xl:gap-x-12;
+    &[hidden] {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .course-row.is-filtered {
+      animation: enter 0.35s ease-out;
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+</style>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("[data-filters]")!;
+  const buttons = [...filters.querySelectorAll<HTMLButtonElement>("button")];
+  const rows = [...document.querySelectorAll<HTMLElement>("[data-course]")];
+  const count = document.querySelector("[data-count]")!;
+
+  function show(category: string, animate: boolean) {
+    // 網址帶了不存在的分類時，顯示全部課程。
+    const active =
+      buttons.find((button) => button.dataset.category === category) ??
+      buttons[0]!;
+    const id = active.dataset.category!;
+    buttons.forEach((button) =>
+      button.setAttribute("aria-pressed", String(button === active)),
+    );
+    // 只捲動分類列，不動到頁面。
+    filters.scrollTo({
+      left: active.offsetLeft - (filters.clientWidth - active.offsetWidth) / 2,
+      behavior: animate ? "smooth" : "instant",
+    });
+
+    let visible = 0;
+    for (const row of rows) {
+      row.hidden = Boolean(id) && row.dataset.course !== id;
+      row.classList.remove("is-filtered");
+      if (row.hidden) continue;
+      visible += 1;
+      if (!animate) continue;
+      void row.offsetWidth;
+      row.classList.add("is-filtered", "is-visible");
+    }
+    if (animate) count.textContent = `${active.textContent}，共 ${visible} 門`;
+  }
+
+  const current = () =>
+    new URLSearchParams(location.search).get("category") ?? "";
+
+  filters.addEventListener("click", ({ target }) => {
+    const button = (target as Element).closest("button");
+    const category = button?.dataset.category;
+    if (category === undefined || category === current()) return;
+    history.pushState(
+      null,
+      "",
+      category ? `?category=${category}` : location.pathname,
+    );
+    show(category, true);
+  });
+  addEventListener("popstate", () => show(current(), true));
+  if (current()) show(current(), false);
+</script>

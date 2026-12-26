@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"input">, "name"> {
+  name: string;
+  label: string;
+  /** 格式不正確時的提示。沒有填寫時會顯示 placeholder。 */
+  error?: string;
+  labelGap?: string;
+  as?: "input" | "textarea" | "select";
+}
+const {
+  name,
+  label,
+  error,
+  labelGap = "mb-1.5",
+  as: Tag = "input",
+  class: className,
+  required = true,
+  ...attributes
+} = Astro.props;
+const id = `${name}-field`;
+---
+
+<div class={className}>
+  <label class:list={["block text-soft", labelGap]} for={id}>
+    {label}
+  </label>
+  <Tag
+    {id}
+    {name}
+    class="field"
+    {required}
+    aria-describedby={`${id}-error`}
+    data-error={error}
+    {...attributes}
+  >
+    <slot />
+  </Tag>
+  <p id={`${id}-error`} class="mt-1 text-sm text-danger empty:hidden"></p>
+</div>

@@ -1,0 +1,51 @@
+---
+import Field from "../components/Field.astro";
+import RequestPage from "../components/RequestPage.astro";
+import { courses } from "../data/courses";
+---
+
+<RequestPage
+  title="洽談報價"
+  description="想調整課程內容，或希望老師陪你完成專案？告訴我們你的目標，我們會依需求提供報價。"
+  submit="送出需求"
+  done="謝謝您的說明！我們會先與老師討論內容，並在 3 個工作天內提供報價。"
+>
+  <Field
+    name="name"
+    label="姓名"
+    placeholder="請輸入姓名"
+    autocomplete="name"
+  />
+  <Field
+    name="email"
+    label="Email"
+    type="email"
+    placeholder="請輸入Email"
+    autocomplete="email"
+    error="Email 格式不正確，例如 name@example.com"
+  />
+  <Field name="course" label="有興趣的課程" as="select">
+    {courses.map(({ slug, title }) => (
+      <option value={slug}>{title}</option>
+    ))}
+  </Field>
+  <Field name="type" label="需求類型" as="select">
+    <option>客製化課程</option>
+    <option>專案製作</option>
+  </Field>
+  <Field
+    class="md:col-span-2"
+    name="message"
+    label="需求說明"
+    as="textarea"
+    placeholder="請說明目標、目前程度與希望完成的時間"
+  />
+</RequestPage>
+
+<script>
+  // 從課程頁過來時，先選好那門課程。
+  const select = document.querySelector<HTMLSelectElement>('[name="course"]')!;
+  const course = new URLSearchParams(location.search).get("course");
+  if ([...select.options].some((option) => option.value === course))
+    select.value = course!;
+</script>

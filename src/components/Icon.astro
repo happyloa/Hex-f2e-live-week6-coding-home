@@ -1,0 +1,20 @@
+---
+import { icons, type IconName } from "../data/icons";
+
+interface Props {
+  name: IconName;
+  class?: string;
+  gradient?: boolean;
+}
+const { name, class: className = "size-6", gradient = false } = Astro.props;
+const { viewBox, path } = icons[name];
+---
+
+<svg
+  class:list={["shrink-0", className]}
+  {viewBox}
+  fill={gradient ? "url(#brand-gradient)" : "currentColor"}
+  aria-hidden="true"
+>
+  <path d={path}></path>
+</svg>

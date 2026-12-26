@@ -1,0 +1,52 @@
+---
+import Site from "../layouts/Site.astro";
+import ResultPanel from "./ResultPanel.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  submit: string;
+  done: string;
+}
+const { title, description, submit, done } = Astro.props;
+---
+
+<Site {title} {description}>
+  <div class="shell my-10 max-w-214 md:my-20" data-request>
+    <form class="bg-ink px-6 py-6 shadow-card md:p-12" method="post">
+      <h1 class="text-center text-heading font-bold">{title}</h1>
+      <p class="mx-auto mt-4 max-w-140 text-center text-soft">{description}</p>
+      <div class="mt-6 grid gap-x-12 gap-y-4 md:mt-10 md:grid-cols-2 md:gap-y-6">
+        <slot />
+      </div>
+      <div class="mt-6 text-center md:mt-8">
+        <button class="btn btn-primary max-md:w-full" type="submit">
+          {submit}
+        </button>
+      </div>
+    </form>
+    <div class="mx-auto max-w-104 outline-none" tabindex="-1" data-done hidden>
+      <ResultPanel title="已收到您的資料">
+        <p>{done}</p>
+        <a slot="action" class="btn btn-primary" href="/courses/">
+          看看其他課程
+        </a>
+      </ResultPanel>
+    </div>
+  </div>
+</Site>
+
+<script>
+  import { onValidSubmit } from "../scripts/forms";
+
+  const done = document.querySelector<HTMLElement>("[data-done]")!;
+  onValidSubmit(
+    document.querySelector<HTMLFormElement>("[data-request] form")!,
+    (form) => {
+      form.hidden = true;
+      done.hidden = false;
+      scrollTo({ top: 0 });
+      done.focus({ preventScroll: true });
+    },
+  );
+</script>

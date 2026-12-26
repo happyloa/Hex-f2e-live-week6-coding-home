@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import type { Article } from "../data/articles";
+import { articleImages } from "../data/images";
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+---
+
+<div class="corners group relative flex h-full flex-col md:p-4 xl:p-8">
+  <div class="overflow-hidden">
+    <Image
+      class="aspect-[336/171] md:aspect-[352/180] w-full object-cover transition duration-500 group-hover:scale-105"
+      src={articleImages[article.image]}
+      alt=""
+      widths={[352, 700]}
+      sizes="(width >= 48rem) 352px, 100vw"
+    />
+  </div>
+  <h3 class="mt-4 text-lead font-bold">
+    <a
+      class="transition-colors after:absolute after:inset-0 group-hover:text-brand focus-visible:outline-none"
+      href={`/articles/${article.slug}/`}
+    >
+      {article.title}
+    </a>
+  </h3>
+  <p class="mt-4">{article.summary}</p>
+  <p
+    class="mt-auto pt-4 text-right font-mono text-lg leading-[21px] text-brand"
+    aria-hidden="true"
+  >
+    MORE
+  </p>
+</div>

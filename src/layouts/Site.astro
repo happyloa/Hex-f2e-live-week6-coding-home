@@ -1,0 +1,58 @@
+---
+import "@fontsource-variable/azeret-mono";
+import "@fontsource-variable/noto-sans-tc";
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import LoginDialog from "../components/LoginDialog.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Coding Home 程式家教，由專業老師到你指定的地點，提供一對一的客製化程式課程。",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2d2d2d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title ? `${title} | Coding Home` : "Coding Home 程式家教"}</title>
+  </head>
+  <body class="flex min-h-svh flex-col font-sans antialiased">
+    <a
+      class="absolute left-3 z-40 -translate-y-full bg-brand px-4 py-2 text-black focus:translate-y-3"
+      href="#main"
+    >
+      跳到主要內容
+    </a>
+    <Header />
+    <main id="main" class="flex flex-1 flex-col" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <LoginDialog />
+    <p
+      id="toast"
+      class="pointer-events-none fixed inset-x-0 bottom-8 z-40 mx-auto w-fit translate-y-4 rounded-lg bg-brand px-6 py-3 text-black opacity-0 transition data-show:translate-y-0 data-show:opacity-100"
+      role="status"
+    ></p>
+
+    <svg class="absolute size-0" aria-hidden="true">
+      <linearGradient id="brand-gradient" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="var(--color-sky)"></stop>
+        <stop offset="1" stop-color="var(--color-brand)"></stop>
+      </linearGradient>
+    </svg>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

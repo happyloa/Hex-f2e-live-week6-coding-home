@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import ArticleGrid from "../../components/ArticleGrid.astro";
+import { articles, type Article } from "../../data/articles";
+import { articleImages } from "../../data/images";
+import Site from "../../layouts/Site.astro";
+
+export const getStaticPaths = () =>
+  articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+const others = articles.filter(({ slug }) => slug !== article.slug);
+---
+
+<Site title={article.title} description={article.summary}>
+  <article class="bg-ink pt-10 pb-12 md:pt-20 md:pb-20">
+    <div class="shell max-w-186.5">
+      <h1 class="text-heading font-bold md:text-section">{article.title}</h1>
+      <p class="mt-4 text-lead text-soft">{article.summary}</p>
+      <Image
+        class="mt-6 w-full rounded-3xl md:mt-8"
+        src={articleImages[article.image]}
+        alt=""
+        widths={[360, 700]}
+        sizes="(width >= 48rem) 746px, 100vw"
+        loading="eager"
+      />
+      {article.sections.map(({ heading, paragraphs, list }) => (
+        <section class="mt-10">
+          <h2 class="border-l-2 border-brand pl-3 text-title font-bold">
+            {heading}
+          </h2>
+          {paragraphs.map((text) => (
+            <p class="mt-4 leading-7">{text}</p>
+          ))}
+          {list && (
+            <ul class="mt-4 space-y-1">
+              {list.map((text) => (
+                <li class="relative pl-4 leading-7 before:absolute before:top-3 before:left-0 before:size-1.25 before:bg-brand">
+                  {text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+      <div class="mt-12 flex flex-col items-center gap-4 rounded-3xl bg-panel p-6 text-center md:flex-row md:justify-between md:p-8 md:text-left">
+        <p class="text-lead">想有人陪你一起學？找一位老師一對一上課。</p>
+        <a class="btn btn-primary shrink-0 px-8" href="/courses/">
+          所有課程列表
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <section class="py-10 md:py-20">
+    <h2 class="section-title" data-reveal>
+      其他文章
+    </h2>
+    <div class="shell mt-9.5 max-w-214 md:mt-11.5 md:[&_ul]:grid-cols-2">
+      <ArticleGrid articles={others} />
+    </div>
+  </section>
+</Site>

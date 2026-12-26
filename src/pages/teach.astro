@@ -1,0 +1,48 @@
+---
+import Field from "../components/Field.astro";
+import RequestPage from "../components/RequestPage.astro";
+import { categories } from "../data/courses";
+---
+
+<RequestPage
+  title="加入我們成為導師"
+  description="留下聯絡方式與想教的內容，我們會與您約時間，聊聊教學經驗和合作方式。"
+  submit="送出申請"
+  done="感謝您願意分享所學！我們會在 3 個工作天內與您聯繫，安排線上面談。"
+>
+  <Field
+    name="name"
+    label="姓名"
+    placeholder="請輸入姓名"
+    autocomplete="name"
+  />
+  <Field
+    name="phone"
+    label="電話"
+    type="tel"
+    placeholder="請輸入電話號碼"
+    autocomplete="tel"
+    pattern="[0-9\-\s\(\)+#]{8,20}"
+    error="電話格式不正確，例如 0912-345-678"
+  />
+  <Field
+    name="email"
+    label="Email"
+    type="email"
+    placeholder="請輸入Email"
+    autocomplete="email"
+    error="Email 格式不正確，例如 name@example.com"
+  />
+  <Field name="subject" label="想教的領域" as="select">
+    {categories.map(({ name }) => (
+      <option>{name}</option>
+    ))}
+  </Field>
+  <Field
+    class="md:col-span-2"
+    name="experience"
+    label="相關經歷"
+    as="textarea"
+    placeholder="請簡單介紹工作或教學經歷"
+  />
+</RequestPage>

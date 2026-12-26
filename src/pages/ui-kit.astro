@@ -1,0 +1,311 @@
+---
+import Logo from "../assets/logo.svg";
+import ArticleCard from "../components/ArticleCard.astro";
+import CourseCard from "../components/CourseCard.astro";
+import Field from "../components/Field.astro";
+import Frame from "../components/Frame.astro";
+import Icon from "../components/Icon.astro";
+import ResultPanel from "../components/ResultPanel.astro";
+import Stepper from "../components/Stepper.astro";
+import { articles } from "../data/articles";
+import { courses } from "../data/courses";
+import { iconNames } from "../data/icons";
+import Site from "../layouts/Site.astro";
+
+const sections = [
+  { id: "colors", label: "色彩" },
+  { id: "type", label: "字型" },
+  { id: "icons", label: "標誌與圖示" },
+  { id: "buttons", label: "按鈕" },
+  { id: "forms", label: "表單" },
+  { id: "components", label: "元件" },
+  { id: "motion", label: "動態效果" },
+  { id: "resources", label: "設計資源" },
+];
+const colors = [
+  {
+    name: "brand",
+    hex: "#62DB54",
+    use: "重點文字、選取狀態、標題底線",
+    swatch: "bg-brand",
+  },
+  { name: "sky", hex: "#09ACF5", use: "漸層的起點、裝飾", swatch: "bg-sky" },
+  { name: "black", hex: "#000000", use: "頁面底色", swatch: "bg-black" },
+  { name: "ink", hex: "#1C1C1C", use: "區塊與輸入框底色", swatch: "bg-ink" },
+  {
+    name: "card",
+    hex: "#202020",
+    use: "首頁標題框、特色卡片",
+    swatch: "bg-card",
+  },
+  { name: "panel", hex: "#2D2D2D", use: "頁首、課程卡片", swatch: "bg-panel" },
+  { name: "soft", hex: "#C1C1C1", use: "欄位名稱、分隔線", swatch: "bg-soft" },
+  { name: "muted", hex: "#909090", use: "頁尾文字", swatch: "bg-muted" },
+  { name: "quote", hex: "#494755", use: "白底卡片的文字", swatch: "bg-quote" },
+  {
+    name: "danger",
+    hex: "#FF9B8F",
+    use: "欄位錯誤提示（設計稿外新增）",
+    swatch: "bg-danger",
+  },
+];
+const type = [
+  {
+    sample: "全台最豐富的程式家教",
+    spec: "主標題 48 / 60 Bold",
+    style: "text-3xl md:text-5xl md:leading-15 font-bold",
+  },
+  {
+    sample: "熱門推薦課程",
+    spec: "區塊標題 28 / 40 Bold，手機 22 / 32",
+    style: "text-section-sm md:text-section font-bold",
+  },
+  {
+    sample: "基礎前端 - HTML",
+    spec: "標題 24 / 35 Bold",
+    style: "text-heading font-bold",
+  },
+  { sample: "老師介紹", spec: "小標題 20 / 29 Regular", style: "text-title" },
+  {
+    sample: "全台最專業師資｜到府程式家教",
+    spec: "引言 18 / 26 Regular",
+    style: "text-lead",
+  },
+  {
+    sample: "進度制課程安排，有效管理你的學習動力",
+    spec: "內文 16 / 24 Regular",
+    style: "",
+  },
+  {
+    sample: "NT$1600",
+    spec: "價格 Azeret Mono 32 Regular",
+    style: "font-mono text-price",
+  },
+];
+const motions = [
+  { name: "標誌打字", detail: "載入時逐字出現，游標持續閃爍" },
+  { name: "插圖漂浮", detail: "首頁與學員心得的線條插圖，6 至 7 秒來回一次" },
+  { name: "虛線圓環", detail: "60 秒轉一圈" },
+  { name: "程式語言列", detail: "40 秒循環一次，滑鼠移入時暫停" },
+  { name: "捲動進場", detail: "向上 28px 淡入，0.6 秒，同一列依序出現" },
+  { name: "換頁與視窗", detail: "淡入 0.3 秒，與設計稿的轉場相同" },
+];
+const resources = [
+  {
+    name: "Adobe XD 設計稿",
+    href: "https://xd.adobe.com/view/ec5c5da0-6d93-4e78-bd3b-c8e9584fde44-b90f/",
+  },
+  {
+    name: "課程素材",
+    href: "https://github.com/hexschool/2022-web-layout-training/tree/main/week6-202207",
+  },
+  {
+    name: "Noto Sans TC",
+    href: "https://fonts.google.com/noto/specimen/Noto+Sans+TC",
+  },
+  {
+    name: "Azeret Mono",
+    href: "https://fonts.google.com/specimen/Azeret+Mono",
+  },
+  { name: "Material Icons", href: "https://fonts.google.com/icons" },
+  { name: "Swiper", href: "https://swiperjs.com/" },
+  {
+    name: "vanillajs-datepicker",
+    href: "https://mymth.github.io/vanillajs-datepicker/",
+  },
+];
+---
+
+<Site title="UI Kit" description="Coding Home 的色彩、字型、圖示與元件。">
+  <div class="bg-ink py-10 md:py-20">
+    <div class="shell">
+      <h1 class="text-section font-bold">UI Kit</h1>
+      <p class="mt-2 text-soft">網站實際使用的色彩、字型、圖示與元件。</p>
+      <nav class="mt-6" aria-label="UI Kit 章節">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          {sections.map(({ id, label }) => (
+            <li>
+              <a
+                class="text-brand underline-offset-4 hover:underline"
+                href={`#${id}`}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section id="colors" class="kit">
+        <h2>色彩</h2>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 lg:grid-cols-5">
+          {colors.map(({ name, hex, use, swatch }) => (
+            <li>
+              <div
+                class:list={["h-24 rounded-xl border border-white/20", swatch]}
+              />
+              <p class="mt-2 font-mono">{name}</p>
+              <p class="font-mono text-sm text-soft">{hex}</p>
+              <p class="text-sm">{use}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 h-16 rounded-xl bg-linear-108 from-sky to-brand"></div>
+        <p class="mt-2 text-sm">
+          漸層：sky 到 brand，按鈕為 108 度，圖示與圓形按鈕由上到下。
+        </p>
+      </section>
+
+      <section id="type" class="kit">
+        <h2>字型</h2>
+        <ul class="divide-y divide-white/20">
+          {type.map(({ sample, spec, style }) => (
+            <li class="grid items-baseline gap-2 py-4 lg:grid-cols-[1fr_22rem]">
+              <p class={style}>{sample}</p>
+              <p class="text-sm text-soft">{spec}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="icons" class="kit">
+        <h2>標誌與圖示</h2>
+        <Logo class="h-16 w-auto" role="img" aria-label="Coding Home 標誌" />
+        <ul class="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-5 lg:grid-cols-10">
+          {iconNames.map((name) => (
+            <li class="flex flex-col items-center gap-2 rounded-xl bg-panel py-4">
+              <Icon class="h-8 w-10 text-brand" {name} />
+              <span class="font-mono text-xs text-soft">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="buttons" class="kit">
+        <h2>按鈕</h2>
+        <div class="flex flex-wrap items-center gap-4">
+          <button class="btn btn-primary" type="button">
+            主要按鈕
+          </button>
+          <button class="btn" type="button">
+            次要按鈕
+          </button>
+          <button class="chip" type="button" aria-pressed="true">
+            已選取
+          </button>
+          <button class="chip" type="button" aria-pressed="false">
+            未選取
+          </button>
+        </div>
+      </section>
+
+      <section id="forms" class="kit">
+        <h2>表單</h2>
+        <div class="grid gap-6 md:grid-cols-2 md:gap-x-12 lg:max-w-179">
+          <Field name="kit-text" label="文字欄位" placeholder="請輸入姓名" />
+          <Field name="kit-select" label="下拉選單" as="select">
+            <option>1堂50分鐘</option>
+            <option>3堂50分鐘</option>
+            <option>10堂50分鐘</option>
+          </Field>
+          <Field
+            name="kit-area"
+            label="多行文字"
+            as="textarea"
+            placeholder="請輸入需求說明"
+          />
+          <div>
+            <label class="mb-1.5 block text-soft" for="kit-invalid">
+              錯誤狀態
+            </label>
+            <input
+              id="kit-invalid"
+              class="field"
+              value="name@"
+              aria-invalid="true"
+              aria-describedby="kit-invalid-error"
+            />
+            <p id="kit-invalid-error" class="mt-1 text-sm text-danger">
+              Email 格式不正確，例如 name@example.com
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="components" class="kit">
+        <h2>元件</h2>
+        <h3>區塊標題</h3>
+        <p class="section-title">熱門推薦課程</p>
+        <h3>外框</h3>
+        <div class="relative mx-1.5 max-w-104 border border-white bg-panel px-8 py-6">
+          <Frame />
+          用在首頁標題、課程價格與 404 頁面
+        </div>
+        <h3>卡片</h3>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-[19.125rem_26rem]">
+          <CourseCard course={courses[0]!} />
+          <ArticleCard article={articles[0]!} />
+        </div>
+        <h3>報名進度</h3>
+        <Stepper current={2} />
+        <h3>完成訊息</h3>
+        <div class="max-w-104">
+          <ResultPanel title="完成訂購" heading="h3">
+            <p>家教老師將與您聯繫！</p>
+            <a slot="action" class="btn btn-primary" href="/courses/">
+              看看其他課程
+            </a>
+          </ResultPanel>
+        </div>
+      </section>
+
+      <section id="motion" class="kit">
+        <h2>動態效果</h2>
+        <dl class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {motions.map(({ name, detail }) => (
+            <div class="rounded-xl bg-panel p-6">
+              <dt class="text-lead font-bold">{name}</dt>
+              <dd class="mt-2 text-soft">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-6">系統設定為「減少動態效果」時，以上動畫都會停用。</p>
+      </section>
+
+      <section id="resources" class="kit">
+        <h2>設計資源</h2>
+        <ul class="flex flex-wrap gap-x-8 gap-y-3">
+          {resources.map(({ name, href }) => (
+            <li>
+              <a
+                class="text-brand underline underline-offset-4 hover:no-underline"
+                {href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</Site>
+
+<style>
+  @reference "../styles/global.css";
+
+  .kit {
+    @apply mt-16 border-t border-white/20 pt-10;
+    > h2 {
+      @apply mb-6 text-heading font-bold;
+    }
+    > h3 {
+      @apply mt-10 mb-4 text-soft;
+    }
+    > h2 + h3 {
+      @apply mt-0;
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import { Image } from "astro:assets";
+import Icon from "../components/Icon.astro";
+import { courses } from "../data/courses";
+import { teacherImages } from "../data/images";
+import Site from "../layouts/Site.astro";
+---
+
+<Site title="我的課程">
+  <div class="flex-1 bg-ink py-10 md:py-20">
+    <div class="shell max-w-269">
+      <div class="flex items-center justify-between">
+        <h1 class="text-heading font-bold md:text-section">我的課程</h1>
+        <button class="btn px-6" type="button" data-logout hidden>
+          登出
+        </button>
+      </div>
+
+      <div class="empty" data-guest>
+        <Icon class="size-12 text-brand" name="account" />
+        <p class="mt-4">登入後就能查看已報名的課程。</p>
+        <button class="btn btn-primary mt-6" type="button" data-login>
+          登入
+        </button>
+      </div>
+
+      <div class="empty" data-empty hidden>
+        <Icon class="h-12 w-16 text-brand" name="book" />
+        <p class="mt-4">還沒有報名課程，挑一門有興趣的開始吧。</p>
+        <a class="btn btn-primary mt-6" href="/courses/">
+          所有課程列表
+        </a>
+      </div>
+
+      <ul
+        class="mt-6 grid gap-6 md:mt-8 md:grid-cols-2"
+        data-orders
+        hidden
+      ></ul>
+    </div>
+  </div>
+
+  {courses.map((course) => (
+    <template data-order={course.slug}>
+      <li class="flex items-center gap-4 rounded-3xl bg-panel p-6 shadow-card md:gap-6">
+        <Image
+          class="size-16 shrink-0 rounded-full object-cover md:size-25"
+          src={teacherImages[course.teacher.id]}
+          alt=""
+          width={200}
+          height={200}
+        />
+        <div class="min-w-0">
+          <h2 class="text-lead font-bold">
+            <a
+              class="transition-colors hover:text-brand"
+              href={`/courses/${course.slug}/`}
+            >
+              {course.title}
+            </a>
+          </h2>
+          <p class="mt-1 text-brand" data-status />
+          <p class="mt-1 whitespace-pre-line text-soft" data-detail />
+        </div>
+      </li>
+    </template>
+  ))}
+</Site>
+
+<style>
+  @reference "../styles/global.css";
+
+  .empty {
+    @apply mt-6 flex flex-col items-center rounded-3xl bg-panel px-6 py-12 text-center shadow-card md:mt-8;
+    &[hidden] {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { lessonLabel } from "../data/courses";
+  import { isOffline } from "../data/payments";
+  import { orders } from "../scripts/orders";
+  import { isLoggedIn, logout } from "../scripts/session";
+
+  const find = (name: string) =>
+    document.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const list = find("orders");
+
+  const items = orders().flatMap((order) => {
+    const template = document.querySelector<HTMLTemplateElement>(
+      `template[data-order="${CSS.escape(order.course)}"]`,
+    );
+    if (!template) return [];
+    const item = template.content.cloneNode(true) as DocumentFragment;
+    item.querySelector("[data-status]")!.textContent = isOffline(order.method)
+      ? "待繳款"
+      : "已付款";
+    item.querySelector("[data-detail]")!.textContent =
+      `${lessonLabel(order.lessons)}\n預約日期 ${order.date}`;
+    return [item];
+  });
+  list.append(...items);
+
+  function refresh() {
+    const member = isLoggedIn();
+    find("guest").hidden = member;
+    find("logout").hidden = !member;
+    find("empty").hidden = !member || items.length > 0;
+    list.hidden = !member || !items.length;
+  }
+  find("logout").addEventListener("click", logout);
+  document.addEventListener("session", refresh);
+  refresh();
+</script>

@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans TC Variable", "Noto Sans TC", sans-serif;
+  --font-mono: "Azeret Mono Variable", "Azeret Mono", monospace;
+
+  --color-ink: #1c1c1c;
+  --color-panel: #2d2d2d;
+  --color-card: #202020;
+  --color-footer: #1a1a1a;
+  --color-brand: #62db54;
+  --color-sky: #09acf5;
+  --color-soft: #c1c1c1;
+  --color-muted: #909090;
+  --color-outline: #7c7e77;
+  --color-quote: #494755;
+  --color-danger: #ff9b8f;
+
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.625rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.8125rem;
+  --text-section-sm: 1.375rem;
+  --text-section-sm--line-height: 2rem;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 2.1875rem;
+  --text-section: 1.75rem;
+  --text-section--line-height: 2.5rem;
+  --text-price: 2rem;
+  --text-price--line-height: 2.3125rem;
+
+  --shadow-card: 0 4px 9px rgb(0 0 0 / 0.18);
+  --default-transition-duration: 0.3s;
+  --default-transition-timing-function: ease-out;
+}
+
+/* 內容最寬 1296px，手機左右邊距 12px，桌機 24px。 */
+@utility shell {
+  width: min(100% - 1.5rem, 81rem);
+  margin-inline: auto;
+  @variant md {
+    width: min(100% - 3rem, 81rem);
+  }
+}
+
+@layer base {
+  html {
+    background: #000;
+    color: #fff;
+    color-scheme: dark;
+    scroll-padding-top: 7rem;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #000;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  button,
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--color-ink);
+    border-radius: 9999px;
+    background: linear-gradient(var(--color-sky), var(--color-brand))
+      padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand) padding-box;
+  }
+  /* 設定 scrollbar-color 後，Chrome 會忽略上面的樣式，所以只給 Firefox。 */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-brand) var(--color-ink);
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-10.5 items-center justify-center rounded-lg border border-white px-12 text-lead transition hover:border-brand hover:text-brand active:scale-97;
+  }
+  .btn-primary {
+    @apply border-0 bg-linear-108 from-sky to-brand hover:text-white hover:shadow-[0_4px_20px_rgb(98_219_84/0.45)] hover:brightness-110;
+  }
+
+  .chip {
+    @apply flex h-14 shrink-0 items-center justify-center rounded-lg border border-white px-7.75 whitespace-nowrap shadow-[0_0_6px_rgb(0_0_0/0.07)] transition hover:border-brand hover:text-brand;
+  }
+  .chip[aria-pressed="true"],
+  .chip:has(:checked) {
+    @apply border-brand text-brand;
+  }
+  /* 分類列可以左右捲動，焦點框畫在內側才不會被裁掉。 */
+  .chip:focus-visible,
+  .chip:has(:focus-visible) {
+    outline: 2px solid var(--color-brand);
+    outline-offset: -5px;
+  }
+
+  .field {
+    @apply block h-10 w-full rounded-sm border border-white bg-ink px-3.75 text-white transition placeholder:text-soft placeholder:opacity-100 focus:border-brand focus:outline-brand;
+  }
+  textarea.field {
+    @apply h-30 resize-y py-2;
+  }
+  select.field {
+    @apply appearance-none bg-position-[right_16px_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23fff'%3E%3Cpath d='m.7.7 4.3 4.3L9.3.7'/%3E%3C/svg%3E");
+  }
+  select.field option {
+    background: var(--color-panel);
+    color: #fff;
+  }
+  select.field option:checked {
+    background: var(--color-brand);
+    color: #000;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-danger;
+  }
+
+  .section-title {
+    @apply text-center text-section-sm font-bold md:text-section;
+  }
+  .section-title::after {
+    @apply mx-auto mt-3.75 block h-0.75 w-12.5 bg-brand content-[""];
+  }
+
+  .course-card {
+    @apply relative flex flex-col rounded-3xl bg-panel outline-2 -outline-offset-1 outline-transparent transition;
+  }
+  .course-card:hover,
+  .course-card:has(a:focus-visible) {
+    @apply -translate-y-1 outline-brand;
+  }
+
+  .feature {
+    @apply border border-card bg-card transition hover:border-brand;
+  }
+  .panel > svg {
+    @apply text-brand transition-colors;
+  }
+  .panel > p {
+    @apply opacity-80 transition-opacity;
+  }
+  /* 手機和觸控裝置沒有滑鼠移入狀態，一律顯示完整內容。 */
+  @media (width >= 48rem) and (hover: hover) {
+    .feature:not(:hover) {
+      @apply border-transparent bg-transparent;
+      > :not(svg) {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  .panel {
+    @apply relative isolate overflow-hidden;
+  }
+  .panel-title {
+    @apply mt-4 text-heading font-bold;
+  }
+  .panel-title::after {
+    @apply mt-3.5 block h-0.75 w-12.5 bg-brand transition-all content-[""] max-md:mx-auto;
+  }
+  .panel-shade {
+    @apply absolute inset-0 -z-1 bg-ink/90 transition duration-500;
+  }
+  .panel img {
+    @apply absolute inset-0 -z-2 size-full object-cover transition duration-700;
+  }
+  @media (width >= 48rem) and (hover: hover) {
+    .panel:not(:hover) {
+      > svg {
+        @apply text-white/50;
+      }
+      > .panel-title::after {
+        @apply bg-white;
+      }
+      > p {
+        opacity: 0.5;
+      }
+    }
+    .panel:hover {
+      text-shadow: 0 1px 6px rgb(0 0 0 / 0.75);
+      > .panel-shade {
+        @apply bg-footer/12;
+      }
+      > img {
+        scale: 1.06;
+      }
+      > p {
+        opacity: 1;
+      }
+      > .panel-title::after {
+        @apply w-17.5;
+      }
+    }
+  }
+
+  /* 文章卡片四個角的框線 */
+  .corners::before {
+    @apply pointer-events-none absolute inset-0 scale-97 rounded-xl border border-brand opacity-0 transition content-[""];
+    mask:
+      linear-gradient(#000 0 0) 0 0,
+      linear-gradient(#000 0 0) 100% 0,
+      linear-gradient(#000 0 0) 0 100%,
+      linear-gradient(#000 0 0) 100% 100%;
+    mask-size: 2rem 2rem;
+    mask-repeat: no-repeat;
+  }
+  .corners:hover::before,
+  .corners:has(a:focus-visible)::before {
+    @apply scale-100 opacity-100;
+  }
+}
+
+/* 日曆套件的樣式 */
+.datepicker.datepicker-dropdown {
+  padding-top: 4px;
+  z-index: 20;
+}
+.datepicker-picker {
+  border: 1px solid var(--color-soft);
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 8px;
+  color: #000;
+  font-size: 0.875rem;
+}
+.datepicker-header .datepicker-controls .button {
+  height: 2.25rem;
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0.75rem;
+  color: #000;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.datepicker-header .datepicker-controls .button:not(:disabled):hover {
+  background: #e9ecef;
+}
+.datepicker-cell {
+  color: #212529;
+}
+.datepicker-cell.disabled {
+  color: #a0a4a8;
+}
+.datepicker-cell:not(.disabled):hover,
+.datepicker-cell.focused:not(.selected) {
+  background: #d8dee3;
+}
+.datepicker-cell.selected,
+.datepicker-cell.selected:hover {
+  background: var(--color-brand);
+  color: #000;
+}
+
+/* 動態效果 */
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: fade 0.3s ease-out;
+  }
+  .caret {
+    animation: blink 1.1s steps(1) infinite;
+  }
+  .typing {
+    animation: typing 1.1s steps(11) 0.2s backwards;
+  }
+  .hero-frame {
+    animation: pop 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards;
+  }
+  .art g {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  .art g:nth-child(3n) {
+    animation-name: sway;
+    animation-duration: 7s;
+  }
+  .art g:nth-child(2n) {
+    animation-delay: -3s;
+  }
+  .art g:nth-child(5n) {
+    animation-delay: -5s;
+  }
+  .art g.orbit,
+  .orbit {
+    animation: spin 60s linear infinite;
+  }
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee-track:hover .marquee,
+  .marquee-track:focus-within .marquee {
+    animation-play-state: paused;
+  }
+
+  .js-reveal [data-reveal] {
+    transition:
+      opacity 0.6s ease-out,
+      translate 0.6s ease-out;
+    transition-delay: calc(var(--order, 0) * 90ms);
+  }
+  .js-reveal [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  .js-reveal .section-title[data-reveal]::after {
+    transition: scale 0.6s ease-out 0.25s;
+  }
+  .js-reveal .section-title[data-reveal]:not(.is-visible)::after {
+    scale: 0 1;
+  }
+
+  dialog {
+    transition:
+      opacity 0.3s,
+      translate 0.3s,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+  dialog:not([open]) {
+    opacity: 0;
+    translate: 0 -16px;
+  }
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      translate: 0 -16px;
+    }
+  }
+}
+
+/* 減少動態效果時，程式語言列改為可以左右捲動。 */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    overflow-x: auto;
+  }
+  .marquee [aria-hidden] {
+    display: none;
+  }
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes typing {
+  from {
+    max-width: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@keyframes float {
+  from {
+    translate: 0 -8px;
+  }
+  to {
+    translate: 0 8px;
+  }
+}
+@keyframes sway {
+  from {
+    rotate: -10deg;
+    translate: -4px 0;
+  }
+  to {
+    rotate: 10deg;
+    translate: 4px 0;
+  }
+}
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}

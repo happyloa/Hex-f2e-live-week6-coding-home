@@ -1,0 +1,74 @@
+---
+import Facebook from "../assets/icon_fb.svg";
+import Google from "../assets/icon_google.svg";
+import Field from "./Field.astro";
+import Icon from "./Icon.astro";
+---
+
+<dialog
+  id="login-dialog"
+  class="fixed inset-0 m-auto max-w-none max-h-[calc(100dvh-1.5rem)] w-[min(100%-1.5rem,39.75rem)] overflow-y-auto border border-white bg-panel text-white backdrop:bg-black/60"
+  aria-labelledby="login-title"
+>
+  <div class="relative px-[23px] pt-[39px] pb-[39px] md:px-[149px] md:pt-[23px] md:pb-[47px]">
+    <h2 id="login-title" class="text-center text-heading font-bold">
+      登入
+    </h2>
+    <button
+      class="absolute top-2 right-4 p-2 transition-colors hover:text-brand md:top-[21px]"
+      type="button"
+      aria-label="關閉"
+      data-close
+    >
+      <Icon name="close" />
+    </button>
+
+    <form id="login-form" class="mt-6 md:mt-8" method="post">
+      <Field
+        name="login-email"
+        label="信箱"
+        type="email"
+        placeholder="請輸入信箱"
+        autocomplete="email"
+        error="信箱格式不正確，例如 name@example.com"
+      />
+      <Field
+        class="mt-4 md:mt-6"
+        name="login-password"
+        label="密碼"
+        type="password"
+        placeholder="請輸入密碼"
+        autocomplete="current-password"
+      />
+      <button class="btn btn-primary mt-4 w-full md:mt-6" type="submit">
+        登入
+      </button>
+    </form>
+
+    <p class="mt-6 flex items-center gap-4 text-soft before:h-px before:flex-1 before:bg-soft after:h-px after:flex-1 after:bg-soft md:mt-12">
+      其他登入方式
+    </p>
+    <button class="social mt-4" type="button" data-social>
+      <Facebook class="size-6" />
+      <span>Facebook 登入</span>
+    </button>
+    <button class="social mt-4 md:mt-6" type="button" data-social>
+      <Google class="size-6" />
+      <span>Google 登入</span>
+    </button>
+  </div>
+</dialog>
+
+<style>
+  @reference "../styles/global.css";
+
+  .social {
+    @apply relative flex h-10 w-full items-center justify-center rounded-sm border border-white transition hover:border-brand;
+    svg {
+      @apply absolute left-[calc(50%-5.1875rem)] md:left-7.75;
+    }
+    span {
+      @apply max-md:translate-x-7;
+    }
+  }
+</style>

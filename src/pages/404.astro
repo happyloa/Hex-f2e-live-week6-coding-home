@@ -1,0 +1,28 @@
+---
+import Frame from "../components/Frame.astro";
+import Site from "../layouts/Site.astro";
+---
+
+<Site title="找不到頁面">
+  <div class="flex flex-1 items-center bg-ink py-16">
+    <div class="hero-frame relative mx-auto w-[min(100%-1.5rem,40rem)] border border-white bg-card px-6 py-12 text-center">
+      <Frame />
+      <p
+        class="bg-linear-to-b from-sky to-brand bg-clip-text font-mono text-7xl font-bold text-transparent"
+        aria-hidden="true"
+      >
+        404
+      </p>
+      <h1 class="mt-4 text-heading font-bold">找不到這個頁面</h1>
+      <p class="mt-4 text-soft">網址可能有誤，或頁面已經移動。</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a class="btn px-8" href="/">
+          回到首頁
+        </a>
+        <a class="btn btn-primary px-8" href="/courses/">
+          所有課程列表
+        </a>
+      </div>
+    </div>
+  </div>
+</Site>

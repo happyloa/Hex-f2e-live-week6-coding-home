@@ -1,0 +1,270 @@
+---
+import { Image } from "astro:assets";
+import HeroDesktop from "../assets/hero-desktop.svg";
+import HeroMobile from "../assets/hero-mobile.svg";
+import info01 from "../assets/info01.jpg";
+import info02 from "../assets/info02.jpg";
+import info03 from "../assets/info03.jpg";
+import info04 from "../assets/info04.jpg";
+import ArticleGrid from "../components/ArticleGrid.astro";
+import CourseGrid from "../components/CourseGrid.astro";
+import Frame from "../components/Frame.astro";
+import Icon from "../components/Icon.astro";
+import Testimonials from "../components/Testimonials.astro";
+import { articles } from "../data/articles";
+import { courses } from "../data/courses";
+import type { IconName } from "../data/icons";
+import Site from "../layouts/Site.astro";
+
+const features: { icon: IconName; title: string; lines: string[] }[] = [
+  {
+    icon: "code",
+    title: "超過 100 種專業課程",
+    lines: ["學習標準化的電腦形式語言", "培養運算思維和邏輯素養"],
+  },
+  {
+    icon: "rocket",
+    title: "高效學習",
+    lines: ["客製化專屬課表", "讓學習變簡單"],
+  },
+  {
+    icon: "pin",
+    title: "指定地點",
+    lines: ["專業老師到你指定的地點", "一對一高效學習"],
+  },
+];
+const steps = [
+  { title: "預約", lines: ["線上預約指定課程與老師", "由老師安排專屬課程"] },
+  { title: "付款", lines: ["支援各種支付方式", "提供12期分期付款"] },
+  { title: "上課", lines: ["地點由您指定", "密集性一對一教學"] },
+  {
+    title: "提供滿意度",
+    lines: ["提供課程滿意度及回饋", "讓我們持續成長與進步"],
+  },
+];
+const languages = [
+  "JavaScript",
+  "HTML/CSS",
+  "SQL",
+  "Java",
+  "C#",
+  "Bash/Shell",
+  "Python",
+  "TypeScript",
+  "PHP",
+  "C++",
+  "Vue.js",
+  "React",
+  "Swift",
+  "Kotlin",
+];
+const panels: {
+  icon: IconName;
+  title: string;
+  image: ImageMetadata;
+  lines: string[];
+}[] = [
+  {
+    icon: "chat",
+    title: "對症下藥，專案製作",
+    image: info01,
+    lines: ["除了可以瘋狂提問之外", "還有機會一起完成專案"],
+  },
+  {
+    icon: "idea",
+    title: "激發你的學習潛力",
+    image: info02,
+    lines: ["進度制課程安排&個人化學習建議", "有效管理你的學習動力"],
+  },
+  {
+    icon: "like",
+    title: "學習效率",
+    image: info03,
+    lines: ["針對學員狀況調整內容與步調", "學習精準最有效"],
+  },
+  {
+    icon: "people",
+    title: "一對一指導",
+    image: info04,
+    lines: ["針對目的進行客製化課程安排", "快速的學以致用"],
+  },
+];
+---
+
+<Site>
+  <section class="relative isolate flow-root h-84 overflow-hidden bg-ink md:h-169">
+    <HeroDesktop
+      class="art absolute -top-1 left-1/2 -z-1 h-170 w-360 -translate-x-1/2 max-md:hidden"
+      aria-hidden="true"
+    />
+    <HeroMobile
+      class="art absolute inset-x-0 top-0 -z-1 h-84 w-full md:hidden"
+      aria-hidden="true"
+    />
+    <div class="hero-frame relative mx-auto mt-[84.5px] w-[min(100%-1.5rem,40rem)] border border-white bg-card pt-6.75 pb-7.75 text-center md:mt-[205.5px] md:pt-9.5 md:pb-11.75">
+      <Frame />
+      <h1 class="text-2xl leading-[30px] font-bold md:text-5xl md:leading-15">
+        <span class="block bg-linear-to-b from-sky from-15% to-brand to-92% bg-clip-text text-transparent">
+          全台最豐富的程式家教
+        </span>
+        <span class="block">在實踐中化理想為現實</span>
+      </h1>
+      <p class="mt-6.5 text-sm md:mt-7.25 md:text-lead">
+        全台最專業師資｜到府程式家教｜客製化課程
+      </p>
+    </div>
+  </section>
+
+  <section class="relative bg-panel py-10 shadow-[0_0_16px_rgb(0_0_0/0.35)] md:py-20">
+    <div class="shell grid gap-6 md:grid-cols-3 xl:grid-cols-4">
+      <h2
+        class="section-title feature-title max-md:-mb-0.5 md:col-span-full xl:col-span-1"
+        data-reveal
+      >
+        手把手帶你
+        <br />
+        親自到家教到會
+      </h2>
+      {features.map(({ icon, title, lines }, index) => (
+        <div data-reveal style={`--order: ${index}`}>
+          <div class="feature flex h-66 flex-col items-center rounded-xl pt-11.75 text-center text-lead">
+            <Icon class="size-12.5" name={icon} gradient />
+            <h3 class="mt-6 font-bold transition-opacity">{title}</h3>
+            <p class="mt-4 transition-opacity">
+              {lines[0]}
+              <br />
+              {lines[1]}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-ink py-10 md:py-20">
+    <h2 class="section-title" data-reveal>
+      預期上課流程
+    </h2>
+    <ol class="shell mt-12 grid gap-12.5 md:mt-18 md:grid-cols-2 md:gap-x-6 xl:grid-cols-4">
+      {steps.map(({ title, lines }, index) => (
+        <li
+          class="relative h-49.75 rounded-xl border border-white pt-11.75 pr-6 pl-11.75 transition-colors hover:border-brand"
+          data-reveal
+          style={`--order: ${index}`}
+        >
+          <span
+            class="absolute -top-6.75 left-9.75 bg-ink px-2 font-mono text-5xl leading-14 font-bold text-brand"
+            aria-hidden="true"
+          >
+            0{index + 1}
+          </span>
+          <h3 class="text-heading font-bold">{title}</h3>
+          <p class="mt-4 text-lead whitespace-nowrap">
+            {lines[0]}
+            <br />
+            {lines[1]}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="bg-panel py-10 md:py-20">
+    <h2 class="section-title max-md:text-heading" data-reveal>
+      你想要學習的程式，
+      <br class="md:hidden" />
+      都在這裡
+    </h2>
+    <div class="marquee-track mt-6 overflow-hidden md:mt-11.5">
+      <div class="marquee flex w-max pl-4 md:pl-6">
+        {[false, true].map((copy) => (
+          <ul
+            class="flex gap-2 pr-2 md:gap-4 md:pr-4"
+            aria-hidden={copy ? "true" : undefined}
+          >
+            {languages.map((language) => (
+              <li class="flex h-14 items-center rounded-lg border border-white px-3.75 font-bold transition hover:border-brand hover:text-brand md:h-18.5 md:px-7.75 md:text-lead">
+                {language}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-20">
+    <h2 class="section-title" data-reveal>
+      熱門推薦課程
+    </h2>
+    <div class="shell mt-5.5 md:mt-11.5">
+      <CourseGrid courses={courses.slice(0, 4)} />
+    </div>
+    <p class="mt-6 text-center md:mt-12">
+      <a class="btn btn-primary px-8" href="/courses/">
+        所有課程列表
+      </a>
+    </p>
+  </section>
+
+  <section class="grid md:grid-cols-2 xl:grid-cols-4" aria-label="學習特色">
+    {panels.map(({ icon, title, image, lines }) => (
+      <div class="panel h-65.75 pt-10 text-center md:h-153.75 md:pt-54 md:pl-12 md:text-left">
+        <Image
+          src={image}
+          alt=""
+          widths={[360, 597]}
+          sizes="(width >= 80rem) 25vw, (width >= 48rem) 50vw, 100vw"
+        />
+        <div class="panel-shade" />
+        <Icon class="size-8 max-md:mx-auto" name={icon} />
+        <h3 class="panel-title">{title}</h3>
+        <p class="mt-7.75 text-lead">
+          {lines[0]}
+          <br />
+          {lines[1]}
+        </p>
+      </div>
+    ))}
+  </section>
+
+  <section class="bg-ink py-10 md:py-20">
+    <h2 class="section-title" data-reveal>
+      文章分享
+    </h2>
+    <div class="shell mt-9.5 md:mt-11.5">
+      <ArticleGrid {articles} />
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <section
+    class="shell mt-10 mb-9.5 max-w-241.5 rounded-3xl bg-card md:my-20"
+    data-reveal
+  >
+    <div class="flex flex-col items-center px-6 py-10 text-center md:h-44 md:flex-row md:px-12 md:py-0 md:text-left">
+      <Icon class="h-20 w-26 text-white/50" name="book" />
+      <div class="mt-6 md:mt-0 md:ml-12 md:flex-1">
+        <h2 class="text-heading font-bold md:text-section">加入我們成為導師</h2>
+        <p class="mt-6 md:mt-2 md:text-lead">
+          歡迎各大程式大神加入我們，用知識在世界留下一點影響力。
+        </p>
+      </div>
+      <a class="btn mt-6 shrink-0 px-7.75 md:mt-0 md:ml-6" href="/teach/">
+        立即預約
+      </a>
+    </div>
+  </section>
+</Site>
+
+<style>
+  @reference "../styles/global.css";
+
+  .feature-title {
+    @apply max-md:text-heading xl:pt-21 xl:text-left;
+    &::after {
+      @apply xl:mx-0;
+    }
+  }
+</style>

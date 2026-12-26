@@ -1,0 +1,162 @@
+---
+import { Image } from "astro:assets";
+import CourseGrid from "../../../components/CourseGrid.astro";
+import Frame from "../../../components/Frame.astro";
+import Icon from "../../../components/Icon.astro";
+import {
+  categoryName,
+  courses,
+  lessonLabel,
+  price,
+  type Course,
+} from "../../../data/courses";
+import type { IconName } from "../../../data/icons";
+import { teacherImages } from "../../../data/images";
+import Site from "../../../layouts/Site.astro";
+
+export const getStaticPaths = () =>
+  courses.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const { teacher } = course;
+const facts: { icon: IconName; label: string; value: string }[] = [
+  { icon: "school", label: "學歷", value: teacher.education },
+  { icon: "work", label: "經歷", value: teacher.experience },
+  { icon: "translate", label: "語言", value: teacher.languages },
+  { icon: "level", label: "等級", value: teacher.level },
+];
+// 推薦區固定四門，輪到目前這門時換成最後一門。
+const others = courses
+  .slice(0, 4)
+  .map((item) => (item === course ? courses.at(-1)! : item));
+const rows = [
+  ...course.plans.map((plan) => ({
+    href: `/courses/${course.slug}/checkout/?plan=${plan.lessons}`,
+    title: price(plan.price),
+    note: lessonLabel(plan.lessons),
+    mono: true,
+  })),
+  {
+    href: `/contact/?course=${course.slug}`,
+    title: "洽談報價",
+    note: "客製化課程/專案製作",
+    mono: false,
+  },
+];
+---
+
+<Site title={course.title} description={course.summary}>
+  <div class="bg-ink py-10 md:py-20">
+    <div class="shell grid items-start gap-11 lg:grid-cols-[1fr_minmax(20rem,26rem)] lg:gap-6 xl:pl-27.5">
+      <div class="min-w-0">
+        <section class="rounded-3xl bg-panel p-6 pb-12 shadow-card md:grid md:grid-cols-[6.25rem_1fr] md:gap-x-12 md:p-12">
+          <div class="text-center">
+            <Image
+              class="mx-auto size-25 rounded-full object-cover"
+              src={teacherImages[teacher.id]}
+              alt=""
+              width={200}
+              height={200}
+              loading="eager"
+            />
+            <p class="mt-2" lang="en">
+              {teacher.name}
+            </p>
+          </div>
+          <div class="mt-5.25 md:mt-0">
+            <h1 class="text-title font-bold md:text-heading">{course.title}</h1>
+            <p class="mt-1 text-brand">{categoryName(course.category)}</p>
+            <p class="mt-2">{course.summary}</p>
+          </div>
+        </section>
+
+        <h2 class="mt-10 text-title md:mt-12">老師介紹</h2>
+        <section class="mt-4 rounded-3xl bg-panel p-6 md:p-8" data-reveal>
+          <dl class="grid gap-4 md:grid-flow-col md:grid-cols-[1fr_1fr] md:grid-rows-2 xl:grid-cols-[21.0625rem_1fr]">
+            {facts.map(({ icon, label, value }) => (
+              <div class="flex">
+                <Icon class="size-6 text-brand" name={icon} />
+                <dt class="ml-2 shrink-0 text-soft">{label}</dt>
+                <dd class="ml-2">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="mt-6 space-y-6 border-t border-soft pt-6 md:mt-8 md:pt-7.75">
+            {teacher.bio.map((text) => (
+              <p>{text}</p>
+            ))}
+          </div>
+        </section>
+
+        <h2 class="mt-10 text-title md:mt-12">課程簡介</h2>
+        <section class="mt-4 rounded-3xl bg-panel p-6 md:p-8" data-reveal>
+          <h3 class="border-l-2 border-brand pl-1.5 text-lead">
+            這堂課你將會學到：
+          </h3>
+          <ul class="mt-4">
+            {course.outcomes.map((text) => (
+              <li class="relative pl-3.25 before:absolute before:top-2.5 before:left-0 before:size-1.25 before:bg-brand">
+                {text}
+              </li>
+            ))}
+          </ul>
+          <h3 class="mt-8 border-l-2 border-brand pl-1.5 text-lead">
+            {course.question}
+          </h3>
+          <div class="mt-7.75 space-y-6 md:mt-4">
+            {course.answer.map((text) => (
+              <p>{text}</p>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="relative border border-white bg-panel px-5.75 py-9.75 md:px-7.75 lg:sticky lg:top-31"
+        aria-label="課程價格"
+      >
+        <Frame />
+        <ul class="divide-y divide-soft">
+          {rows.map(({ href, title, note, mono }) => (
+            <li class="pt-4 pb-3.75 first:pt-0 last:pb-0">
+              <a
+                class="group flex items-center justify-between transition-colors hover:text-brand"
+                {href}
+              >
+                <span>
+                  <span
+                    class:list={[
+                      "block text-heading",
+                      mono && "font-mono leading-7",
+                    ]}
+                  >
+                    {title}
+                  </span>
+                  <span class="block">{note}</span>
+                </span>
+                <span class="mt-1 grid size-8 place-items-center rounded-full bg-linear-to-b from-sky to-brand text-white transition group-hover:translate-x-1">
+                  <Icon class="size-4" name="chevron" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="py-10 md:py-20">
+    <h2 class="section-title" data-reveal>
+      其他人也看了這些課程
+    </h2>
+    <div class="shell mt-5.5 md:mt-11.5">
+      <CourseGrid courses={others} />
+    </div>
+  </section>
+</Site>

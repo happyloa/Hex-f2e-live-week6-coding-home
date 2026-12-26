@@ -1,0 +1,13 @@
+---
+// 四個角帶有控制點的外框，用在首頁標題與課程價格。
+const corners = [
+  "-top-1.5 -left-1.5",
+  "-top-1.5 -right-1.5",
+  "-bottom-1.5 -left-1.5",
+  "-bottom-1.5 -right-1.5",
+];
+---
+
+{corners.map((corner) => (
+  <i class:list={["absolute size-2.5 bg-white", corner]} />
+))}

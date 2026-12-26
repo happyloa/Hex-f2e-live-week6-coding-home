@@ -1,0 +1,165 @@
+---
+import { Image } from "astro:assets";
+import Field from "../../../components/Field.astro";
+import Stepper from "../../../components/Stepper.astro";
+import {
+  categoryName,
+  courses,
+  lessonLabel,
+  price,
+  type Course,
+} from "../../../data/courses";
+import { teacherImages } from "../../../data/images";
+import { paymentMethods } from "../../../data/payments";
+import Site from "../../../layouts/Site.astro";
+
+export const getStaticPaths = () =>
+  courses.map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+---
+
+<Site title={`課程報名：${course.title}`}>
+  <Stepper current={1} />
+  <div class="relative mx-auto mt-6 mb-10 w-[min(100%-1.5rem,75rem)] md:mt-12 md:mb-20 md:w-[min(100%-3rem,75rem)] lg:mb-36">
+    <aside class="course-note">
+      <Image
+        class="mx-auto size-25 rounded-full border-3 border-brand object-cover"
+        src={teacherImages[course.teacher.id]}
+        alt=""
+        width={200}
+        height={200}
+        loading="eager"
+      />
+      <p class="mt-4 text-center font-bold md:mt-6 md:text-lead">
+        {course.title}
+      </p>
+      <p class="mt-2 text-center text-brand md:mt-1">
+        {categoryName(course.category)}
+      </p>
+      <p class="mt-2 line-clamp-3">{course.summary}</p>
+    </aside>
+
+    <form
+      id="checkout-form"
+      class="bg-ink px-6 py-6 shadow-card max-lg:mt-11 md:p-12 lg:ml-86 lg:pr-8 lg:pl-28.5"
+      method="post"
+      data-course={course.slug}
+    >
+      <h1 class="text-center text-heading font-bold lg:-ml-20.5">課程報名</h1>
+
+      <fieldset class="mt-6 md:mt-12">
+        <legend class="text-lead font-bold max-md:mx-auto">選擇付款方式</legend>
+        <div class="mt-4 grid grid-cols-2 gap-2 md:mt-1.5 md:flex md:flex-wrap md:gap-4">
+          {paymentMethods.map(({ id, name }, index) => (
+            <label class="chip relative cursor-pointer max-md:px-4">
+              <input
+                class="absolute inset-0 cursor-pointer appearance-none"
+                type="radio"
+                name="method"
+                value={id}
+                checked={index === 0}
+              />
+              {name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <h2 class="mt-8 text-lead font-bold max-md:text-center">訂單資訊</h2>
+      <div class="mt-4 grid gap-x-12 gap-y-4 md:mt-6 md:grid-cols-2 md:gap-y-6">
+        <Field
+          name="name"
+          label="姓名"
+          placeholder="請輸入姓名"
+          autocomplete="name"
+          labelGap="mb-2 md:mb-1.5"
+        />
+        <Field
+          name="phone"
+          label="電話"
+          type="tel"
+          placeholder="請輸入電話號碼"
+          autocomplete="tel"
+          pattern="[0-9\-\s\(\)+#]{8,20}"
+          error="電話格式不正確，例如 0912-345-678"
+          labelGap="mb-2 md:mb-1.5"
+        />
+        <Field
+          class="md:col-span-2"
+          name="email"
+          label="Email"
+          type="email"
+          placeholder="請輸入Email"
+          autocomplete="email"
+          error="Email 格式不正確，例如 name@example.com"
+          labelGap="mb-2 md:mb-1.5"
+        />
+        <Field name="plan" label="課程" as="select" labelGap="mb-2 md:mb-1.5">
+          {course.plans.map((plan) => (
+            <option value={plan.lessons} data-price={plan.price}>
+              {lessonLabel(plan.lessons)}
+            </option>
+          ))}
+        </Field>
+        <Field
+          name="date"
+          label="想預約的日期"
+          placeholder="請選擇日期"
+          autocomplete="off"
+          inputmode="none"
+          error="請從日曆選擇明天以後的日期"
+          labelGap="mb-2 md:mb-1.5"
+        />
+        <Field
+          class="md:col-span-2"
+          name="place"
+          label="上課地點"
+          placeholder="請輸入上課地點"
+          autocomplete="street-address"
+          labelGap="mb-2 md:mb-1.5"
+        />
+      </div>
+
+      <div class="mt-6 md:flex md:items-center md:justify-between">
+        <p class="flex items-baseline gap-3" aria-live="polite">
+          <span class="font-mono text-lg leading-[21px]" data-total>
+            {price(course.plans[0]!.price)}
+          </span>
+          <span class="text-sm text-soft" data-breakdown></span>
+        </p>
+        <button
+          class="btn btn-primary w-full max-md:mt-6 md:w-auto"
+          type="submit"
+        >
+          前往結帳
+        </button>
+      </div>
+    </form>
+  </div>
+</Site>
+
+<style>
+  @reference "../../../styles/global.css";
+
+  .course-note {
+    @apply relative bg-panel p-6 shadow-card md:p-8 lg:absolute lg:top-54.25 lg:left-0 lg:z-1 lg:w-104 lg:px-8 lg:py-12;
+    &::after {
+      @apply absolute top-full left-1/2 h-3 w-6 -translate-x-1/2 bg-panel content-[""] lg:top-28.75 lg:left-full lg:h-6 lg:w-3 lg:translate-x-0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      @variant lg {
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+    }
+  }
+</style>
+
+<script>
+  import "../../../scripts/checkout";
+</script>

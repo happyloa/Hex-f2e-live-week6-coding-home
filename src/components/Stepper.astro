@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  current: 1 | 2 | 3;
+}
+const { current } = Astro.props;
+const steps = ["課程報名", "信用卡付款", "付款成功"];
+// 最後一步完成時，三個步驟都打勾。
+const isDone = (step: number) => step < current || current === 3;
+---
+
+<nav class="pt-6 md:h-22 md:bg-ink" aria-label="報名進度">
+  <ol class="relative mx-auto flex w-[min(100%-1.75rem,52rem)] justify-between">
+    <li class="absolute inset-x-8 top-2.25 h-0.5 bg-soft" aria-hidden="true">
+      <span
+        class="progress block h-full bg-brand"
+        style={`width: ${(current - 1) * 50}%`}
+      ></span>
+    </li>
+    {steps.map((label, index) => {
+      const step = index + 1;
+      const reached = step <= current;
+      return (
+        <li
+          class:list={[
+            "relative text-center",
+            reached ? "text-brand" : "text-soft",
+          ]}
+          aria-current={step === current ? "step" : undefined}
+        >
+          <span
+            class:list={[
+              "mx-auto grid size-5 place-items-center rounded-full border font-mono text-xs text-white",
+              reached ? "border-brand bg-brand" : "border-soft bg-panel",
+            ]}
+          >
+            {isDone(step) ? <Icon class="size-3" name="done" /> : step}
+          </span>
+          <span class="mt-1 block" data-step={step}>
+            {label}
+          </span>
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .progress {
+      animation: grow 0.8s ease-out;
+    }
+  }
+  @keyframes grow {
+    from {
+      width: 0;
+    }
+  }
+</style>

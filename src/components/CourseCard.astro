@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import { categoryName, price, type Course } from "../data/courses";
+import { teacherImages } from "../data/images";
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const { teacher } = course;
+---
+
+<div class="course-card h-full shadow-card">
+  <div class="flex flex-1 flex-col px-8 pt-6 pb-8 md:px-6">
+    <Image
+      class="mx-auto size-25 rounded-full object-cover"
+      src={teacherImages[teacher.id]}
+      alt=""
+      width={200}
+      height={200}
+    />
+    <p class="mt-2 text-center" lang="en">
+      {teacher.name}
+    </p>
+    <h3 class="mt-6 text-title font-bold md:min-h-14.5">
+      <a
+        class="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none"
+        href={`/courses/${course.slug}/`}
+      >
+        {course.title}
+      </a>
+    </h3>
+    <p class="mt-2 text-brand">{categoryName(course.category)}</p>
+    <p class="mt-2 line-clamp-3">{course.summary}</p>
+  </div>
+  <p class="mt-auto flex items-baseline justify-center gap-4 md:gap-2 border-t border-soft px-4 pt-3.75 pb-4">
+    <span class="-translate-y-1">50分鐘</span>
+    <span class="font-mono text-price">{price(course.plans[0]!.price)}</span>
+  </p>
+</div>

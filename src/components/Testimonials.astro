@@ -1,0 +1,245 @@
+---
+import { Image } from "astro:assets";
+import info02 from "../assets/info02.jpg";
+import info03 from "../assets/info03.jpg";
+import info04 from "../assets/info04.jpg";
+import share from "../assets/share.jpg";
+import student01 from "../assets/student01.jpg";
+import student02 from "../assets/student02.jpg";
+import student03 from "../assets/student03.jpg";
+import student04 from "../assets/student04.jpg";
+import Bubble from "./Bubble.astro";
+import Icon from "./Icon.astro";
+
+const reviews = [
+  {
+    image: share,
+    alt: "手繪的網頁線框圖",
+    student: student01,
+    title: "老師很有耐心",
+    text: "老師手把手的細心教學，用手繪圖，以淺顯易懂的方式，讓零網頁基礎的我也能快速了解網頁的架構與原理，學網頁變得有趣多了！",
+  },
+  {
+    image: info03,
+    alt: "螢幕上的程式碼",
+    student: student02,
+    title: "終於看懂錯誤訊息",
+    text: "以前遇到錯誤只會重來一次，老師教我從訊息找線索，現在大部分的問題都能自己解決，寫程式的時候安心很多。",
+  },
+  {
+    image: info04,
+    alt: "兩個人在螢幕前討論程式",
+    student: student03,
+    title: "上課時間很彈性",
+    text: "我平日要上班，老師願意配合我的時間到家裡上課，每次都會先確認上週的練習，進度不會因為忙碌而中斷。",
+  },
+  {
+    image: info02,
+    alt: "正在使用筆記型電腦寫程式",
+    student: student04,
+    title: "從零做出自己的作品",
+    text: "課程以我想做的題目安排，邊做邊學，兩個月後就完成了第一個可以拿給朋友用的小工具，非常有成就感。",
+  },
+];
+---
+
+<section
+  class="relative isolate overflow-hidden py-10 md:pt-20 md:pb-20"
+  aria-labelledby="reviews-title"
+>
+  <div
+    class="art absolute top-0 left-1/2 -z-1 h-full w-360 -translate-x-1/2 max-lg:hidden"
+    aria-hidden="true"
+  >
+    <Bubble class="absolute top-37 left-23 w-22 -scale-x-100" />
+    <Bubble class="absolute top-84.5 left-295 w-22" />
+    <svg
+      class="absolute top-67 left-173 size-81.5"
+      viewBox="0 0 326 326"
+      fill="none"
+      stroke="#cdd0c4"
+      stroke-dasharray="6"
+    >
+      <circle
+        class="orbit"
+        cx="163"
+        cy="163"
+        r="161.5"
+        style="transform-origin: center"
+      ></circle>
+    </svg>
+  </div>
+
+  <h2 id="reviews-title" class="section-title review-title" data-reveal>
+    專屬你的學習課程
+    <br />
+    超過 3000 位學員得到了
+    <br class="md:hidden" />
+    程式超能力
+  </h2>
+
+  <div
+    class="review-layout"
+    data-reveal
+    role="group"
+    aria-roledescription="輪播"
+    aria-label="學員心得"
+  >
+    <div class="review-images">
+      <div class="swiper" data-review-images>
+        <div class="swiper-wrapper">
+          {reviews.map(({ image, alt }) => (
+            <div class="swiper-slide">
+              <Image
+                class="size-full object-cover"
+                src={image}
+                {alt}
+                widths={[525, 800]}
+                sizes="525px"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="review-cards">
+      <div class="swiper" data-review-cards>
+        <div class="swiper-wrapper" aria-live="polite">
+          {reviews.map(({ student, title, text }) => (
+            <figure class="swiper-slide">
+              <Image
+                class="absolute top-0 right-6 size-20 rounded-full object-cover md:right-8 md:size-25"
+                src={student}
+                alt=""
+                width={200}
+                height={200}
+              />
+              <div class="review-card">
+                <figcaption class="px-1 text-lead font-bold md:px-0">
+                  {title}
+                </figcaption>
+                <blockquote class="mt-2 md:mt-4">{text}</blockquote>
+              </div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="review-controls">
+      <button
+        class="transition hover:-translate-x-1"
+        type="button"
+        aria-label="上一則心得"
+        data-review-prev
+      >
+        <Icon name="west" />
+      </button>
+      <div class="flex gap-2" data-review-dots></div>
+      <button
+        class="transition hover:translate-x-1"
+        type="button"
+        aria-label="下一則心得"
+        data-review-next
+      >
+        <Icon name="east" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  @reference "../styles/global.css";
+
+  @layer components {
+    .review-title {
+      @apply max-md:text-heading;
+    }
+    .review-layout {
+      @apply relative mx-auto mt-5.5 w-[min(100%-1.5rem,33.4375rem)] md:mt-11.5 lg:-left-1.25 lg:h-107.25 lg:w-231.25;
+    }
+    .review-images {
+      @apply relative pr-0 pb-1.25 pl-1.25 md:pb-2.5 md:pl-2.5 lg:w-133.75;
+      &::before {
+        @apply absolute top-1.25 right-1.5 bottom-0 left-0 rounded-3xl border border-outline content-[""] md:top-2.5 md:right-2.5;
+      }
+      .swiper {
+        @apply aspect-[331/213] w-full rounded-3xl md:aspect-[525/381];
+      }
+    }
+    .review-cards {
+      @apply mt-2.5 w-full lg:absolute lg:top-50.75 lg:right-0 lg:mt-0 lg:w-104;
+      .swiper-slide {
+        @apply relative h-auto pt-7.5 md:pt-12;
+      }
+    }
+    .review-card {
+      @apply h-full min-h-44.5 rounded-3xl rounded-bl-none bg-white p-6 text-quote md:p-8 md:pb-8;
+    }
+    .review-controls {
+      @apply mt-8 flex items-center justify-center gap-4 text-brand lg:absolute lg:bottom-0 lg:left-49 lg:mt-0;
+    }
+    .review-dot {
+      @apply relative size-2 rounded-full bg-brand transition-all after:absolute after:-inset-1 after:-inset-y-2 after:content-[""];
+      &[aria-current="true"] {
+        @apply w-4;
+      }
+    }
+  }
+</style>
+
+<script>
+  import "swiper/css";
+  import "swiper/css/effect-fade";
+  import Swiper from "swiper";
+  import { A11y, Controller, EffectFade, Keyboard } from "swiper/modules";
+
+  const find = <T extends HTMLElement>(name: string) =>
+    document.querySelector<T>(`[data-review-${name}]`)!;
+  const dots = find("dots");
+  const speed = matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? 0
+    : 500;
+
+  // 圖片和心得是兩個輪播，用 Controller 互相同步。
+  const images = new Swiper(find("images"), {
+    modules: [Controller, EffectFade],
+    effect: "fade",
+    speed,
+  });
+  const cards = new Swiper(find("cards"), {
+    modules: [A11y, Controller, EffectFade, Keyboard],
+    a11y: { slideLabelMessage: "第 {{index}} 則，共 {{slidesLength}} 則" },
+    effect: "fade",
+    fadeEffect: { crossFade: true },
+    keyboard: { enabled: true, onlyInViewport: true },
+    speed,
+  });
+  images.controller.control = cards;
+  cards.controller.control = images;
+
+  const count = cards.slides.length;
+  const buttons = cards.slides.map((_, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "review-dot";
+    button.setAttribute("aria-label", `第 ${index + 1} 則心得`);
+    button.addEventListener("click", () => cards.slideTo(index));
+    return button;
+  });
+  dots.append(...buttons);
+
+  const update = () =>
+    buttons.forEach((button, index) =>
+      button.setAttribute("aria-current", String(index === cards.activeIndex)),
+    );
+  cards.on("slideChange", update);
+  update();
+
+  // 到最後一則時，下一則會回到第一則。
+  const move = (step: number) =>
+    cards.slideTo((cards.activeIndex + step + count) % count);
+  find("prev").addEventListener("click", () => move(-1));
+  find("next").addEventListener("click", () => move(1));
+</script>

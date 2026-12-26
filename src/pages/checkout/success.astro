@@ -1,0 +1,46 @@
+---
+import ResultPanel from "../../components/ResultPanel.astro";
+import Stepper from "../../components/Stepper.astro";
+import Site from "../../layouts/Site.astro";
+---
+
+<Site title="完成訂購">
+  <Stepper current={3} />
+  <div class="shell mt-9 mb-10 max-w-104 md:mt-12 md:mb-20">
+    <ResultPanel title="完成訂購">
+      <p data-online>
+        恭喜您已完成<strong data-course-title></strong>
+        課程報名，請注意郵件訊息，家教老師將與您聯繫！
+      </p>
+      <p data-offline hidden>
+        已收到<strong data-course-title></strong>的報名，請於 3
+        天內完成繳款，家教老師將與您聯繫！
+      </p>
+      <a slot="action" class="btn btn-primary" href="/courses/">
+        看看其他課程
+      </a>
+    </ResultPanel>
+  </div>
+</Site>
+
+<script>
+  import { findCourse } from "../../data/courses";
+  import { isOffline } from "../../data/payments";
+  import { lastOrder } from "../../scripts/orders";
+
+  const order = lastOrder();
+  const course = findCourse(order?.course);
+  if (!order || !course) location.replace("/courses/");
+  else {
+    document
+      .querySelectorAll("[data-course-title]")
+      .forEach((element) => (element.textContent = `「${course.title}」`));
+    if (isOffline(order.method)) {
+      document.querySelector<HTMLElement>("[data-online]")!.hidden = true;
+      document.querySelector<HTMLElement>("[data-offline]")!.hidden = false;
+      document.querySelector("[data-step='2']")!.textContent = "取得繳款資訊";
+      document.querySelector("[data-step='3']")!.textContent = "報名完成";
+      document.querySelector("[data-result-title]")!.textContent = "報名完成";
+    }
+  }
+</script>
