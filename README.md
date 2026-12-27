@@ -2,7 +2,7 @@
 
 六角學院切版直播班第六週作業。Coding Home 是程式家教的示範網站，可以依分類找課程、認識老師，並走完報名、付款到完成訂購的示範流程。
 
-[Adobe XD 設計稿](https://xd.adobe.com/view/ec5c5da0-6d93-4e78-bd3b-c8e9584fde44-b90f/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week6-202207)
+[線上展示](https://hex-f2e-live-week6-coding-home.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/ec5c5da0-6d93-4e78-bd3b-c8e9584fde44-b90f/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week6-202207) · [UI Kit](https://hex-f2e-live-week6-coding-home.piafyoyo06.workers.dev/ui-kit/)
 
 ## 功能特色
 
@@ -23,7 +23,7 @@
 | 語言 | TypeScript 6 |
 | 輪播與日曆 | Swiper、vanillajs-datepicker，都是設計稿指定的套件 |
 | 字型 | 以 Fontsource 自行提供 Noto Sans TC 和 Azeret Mono |
-| 部署設定 | Cloudflare Workers Static Assets，使用 Wrangler 4 |
+| 部署 | Cloudflare Workers Static Assets，以 Wrangler 4 部署 |
 | 型別檢查 | `@astrojs/check`，檢查 `.astro` 與 `.ts` 檔 |
 
 ## 頁面與流程
@@ -58,7 +58,7 @@ npm run dev
 | 指令 | 作用 |
 | --- | --- |
 | `npm ci` | 依 `package-lock.json` 安裝套件 |
-| `npm run dev` | 啟動開發伺服器，UI Kit 在 `/ui-kit/` |
+| `npm run dev` | 啟動開發伺服器 |
 | `npm run check` | 檢查型別 |
 | `npm run build` | 建置到 `dist/` |
 | `npm run verify` | 依序檢查型別和建置，GitHub Actions 也執行這個指令 |
@@ -75,6 +75,7 @@ npm run dev
 | `src/scripts/` | 選單、登入、表單檢查與報名流程的瀏覽器程式 |
 | `src/styles/global.css` | 設計變數、共用樣式與動態效果 |
 | `src/assets/` | 課程素材與從設計稿匯出的插圖 |
+| `public/_headers` | 靜態資源的快取設定 |
 
 ## 設計與實作說明
 
@@ -115,6 +116,4 @@ npm run dev
 
 ## 部署
 
-GitHub Actions 會驗證推送到 `main` 的提交，以及以 `main` 為目標的 Pull Request。
-
-`wrangler.jsonc` 已設定好 Cloudflare Workers Static Assets。在 Cloudflare 的 Workers Builds 連接這個 repo，建置指令填 `npm run verify`、部署指令填 `npm run deploy`，之後推送 `main` 就會自動部署。需要手動部署時，先執行 `npm run build`，再執行 `npm run deploy`，這個指令需要登入 Cloudflare。
+GitHub Actions 會驗證推送到 `main` 的提交，以及以 `main` 為目標的 Pull Request。推送 `main` 後，Cloudflare Workers Builds 也會執行 `npm run verify` 並部署。需要手動部署時，先執行 `npm run build`，再執行 `npm run deploy`，這個指令需要登入 Cloudflare。
