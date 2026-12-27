@@ -213,7 +213,8 @@ const reviews = [
     a11y: { slideLabelMessage: "第 {{index}} 則，共 {{slidesLength}} 則" },
     effect: "fade",
     fadeEffect: { crossFade: true },
-    keyboard: { enabled: true, onlyInViewport: true },
+    // Page Up 和 Page Down 要留給頁面捲動。
+    keyboard: { enabled: true, onlyInViewport: true, pageUpDown: false },
     speed,
   });
   images.controller.control = cards;

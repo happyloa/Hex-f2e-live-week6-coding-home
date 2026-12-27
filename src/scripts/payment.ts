@@ -51,6 +51,10 @@ else {
     completeOrder(order);
     location.assign("/checkout/success/");
   });
+  // 完成後按上一頁時，瀏覽器可能直接還原這一頁，要避免重複報名。
+  addEventListener("pageshow", (event) => {
+    if (event.persisted && !draft()) location.replace("/courses/");
+  });
 }
 
 function setupCard() {

@@ -27,7 +27,11 @@ const lessons =
   (saved?.course === course ? String(saved.lessons) : null);
 if ([...plan.options].some((option) => option.value === lessons))
   plan.value = lessons!;
-plan.addEventListener("change", updateTotal);
+plan.addEventListener("change", () => {
+  updateTotal();
+  // 網址也記住選擇，返回或重新整理時才不會變回原本的堂數。
+  history.replaceState(null, "", `?plan=${plan.value}`);
+});
 updateTotal();
 // 瀏覽器返回上一頁時會自動還原選單，金額也要跟著更新。
 addEventListener("pageshow", updateTotal);

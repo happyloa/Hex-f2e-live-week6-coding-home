@@ -112,5 +112,9 @@ import Site from "../layouts/Site.astro";
   }
   find("logout").addEventListener("click", logout);
   document.addEventListener("session", refresh);
+  // 瀏覽器還原上一頁時，登入狀態和報名紀錄可能已經改變。
+  addEventListener("pageshow", (event) => {
+    if (event.persisted) location.reload();
+  });
   refresh();
 </script>
