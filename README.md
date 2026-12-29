@@ -23,7 +23,7 @@
 | 語言 | TypeScript 6 |
 | 輪播與日曆 | Swiper、vanillajs-datepicker，都是設計稿指定的套件 |
 | 字型 | 以 Fontsource 自行提供 Noto Sans TC 和 Azeret Mono |
-| 部署 | Cloudflare Workers Static Assets，以 Wrangler 4 部署 |
+| 部署 | Cloudflare Workers Static Assets，以 Wrangler 4 部署。找不到的網址由一支小 Worker 回應 |
 | 型別檢查 | `@astrojs/check`，檢查 `.astro` 與 `.ts` 檔 |
 
 ## 頁面與流程
@@ -75,6 +75,7 @@ npm run dev
 | `src/scripts/` | 選單、登入、表單檢查與報名流程的瀏覽器程式 |
 | `src/styles/global.css` | 設計變數、共用樣式與動態效果 |
 | `src/assets/` | 課程素材與從設計稿匯出的插圖 |
+| `worker/index.ts` | 找不到檔案時回應 404 頁，並禁止快取 |
 | `public/_headers` | 靜態資源的快取設定 |
 
 ## 設計與實作說明
